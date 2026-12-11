@@ -1,0 +1,10 @@
+# data (re-downloaded by main.py)
+*.zip
+*.parquet
+
+# environment / scratch
+.venv/
+__pycache__/
+.DS_Store
+test.py
+test2.py
