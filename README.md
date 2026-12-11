@@ -2,6 +2,15 @@
 
 Testing David Orrell's q-variance relation, σ²(z) = σ₀² + (z − z₀)²/2 with z = x/√T, on BTC, from seconds to months. Results are preliminary.
 
+## Summary
+
+- **Daily:** reproduces Orrell's BTC figure (σ₀ = 0.417, z₀ = 0.016 vs his ≈ 0.430, 0.020), free slope 0.44 [0.31, 0.60].
+- **Seconds (10–60 s):** slope between 0.4 and 0.65 on 6 of 8 days; day-normalised pooled slope 0.51 [0.43, 0.58] (2019–21) and 0.63 [0.57, 0.69] (2022–26).
+- **Intraday (1 hour – 1 day):** pooling 2017–2026 in one fit gives about 1.3, but scaling each window by its month's volatility brings it to 0.36–0.66 (look-ahead caveat, see step 5).
+- **So far:** with volatility regimes accounted for, a slope near 0.5 holds from seconds to months; the steep intraday slope is mostly a pooling effect. Preliminary.
+
+![Daily reproduction](daily_repro/figures/btc_daily_repro.png)
+
 ## 1. First pass: intraday BTC
 
 Binance BTCUSDT 1-minute klines (Sep 2017 – Nov 2026), resampled to 5-minute returns. Non-overlapping windows, 20 equal-width bins on [−1, 1], slope from a least-squares fit of σ² against z².
