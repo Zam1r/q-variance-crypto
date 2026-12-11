@@ -10,10 +10,12 @@ Binance BTCUSDT 1-minute klines (Sep 2017 – Nov 2026), resampled to 5-minute r
 |---|---|---|---|---|
 | Fitted slope | 0.900 | 0.888 | 0.565 | 0.956 |
 
-![Step 1, 1 hour](figures/step1_qvar_1_hour.png)
-![Step 1, 4 hours](figures/step1_qvar_4_hours.png)
-![Step 1, 1 day](figures/step1_qvar_1_day.png)
-![Step 1, 5 days](figures/step1_qvar_5_days.png)
+<p align="center">
+  <img src="figures/step1_qvar_1_hour.png" alt="Step 1, 1 hour" width="22%" />
+  <img src="figures/step1_qvar_4_hours.png" alt="Step 1, 4 hours" width="22%" />
+  <img src="figures/step1_qvar_1_day.png" alt="Step 1, 1 day" width="22%" />
+  <img src="figures/step1_qvar_5_days.png" alt="Step 1, 5 days" width="22%" />
+</p>
 
 Led to: the numbers were fragile (handling exchange outages alone changed them), so the next step added uncertainty estimates and null models.
 
