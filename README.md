@@ -1,78 +1,112 @@
 # q-variance-crypto
 
-Testing David Orrell's q-variance relation on intraday Bitcoin data.
+Testing David Orrell's q-variance relation, σ²(z) = σ₀² + (z − z₀)²/2 with z = x/√T, on BTC, from seconds to months. Results are preliminary.
 
-Q-variance predicts that, for price moves over a window of length T, the variance conditional on the scaled move z = x/√T follows
+## 1. First pass: intraday BTC
 
-$$\sigma^2(z) = \sigma_0^2 + \frac{(z - z_0)^2}{2}$$
+Binance BTCUSDT 1-minute klines (Sep 2017 – Nov 2026), resampled to 5-minute returns. Non-overlapping windows, 20 equal-width bins on [−1, 1], slope from a least-squares fit of σ² against z².
 
-so a plot of σ² against z should be a parabola with curvature fixed at 1/2. This repo checks that on BTCUSDT minute data from Binance (Aug 2017 to Nov 2026), across horizons from 15 minutes to 30 days, and compares it against null models that should not show the effect.
+| Horizon | 1 hour | 4 hours | 1 day | 5 days |
+|---|---|---|---|---|
+| Fitted slope | 0.900 | 0.888 | 0.565 | 0.956 |
 
-Results are preliminary.
+![Step 1, 1 hour](figures/step1_qvar_1_hour.png)
+![Step 1, 4 hours](figures/step1_qvar_4_hours.png)
+![Step 1, 1 day](figures/step1_qvar_1_day.png)
+![Step 1, 5 days](figures/step1_qvar_5_days.png)
 
-![Free slope vs horizon](figures/fig_slope_vs_horizon.png)
+Led to: the numbers were fragile (handling exchange outages alone changed them), so the next step added uncertainty estimates and null models.
 
-## Method
+## 2. Upgrade: bootstrap CIs, nulls, robustness (`main.py`)
 
-1. Download Binance BTCUSDT 1-minute klines (monthly zips, SHA-256 checked) and build log returns at a 5-minute step to reduce bid-ask noise.
-2. Split into non-overlapping windows of length T. Windows that touch an exchange outage are dropped.
-3. For each window compute the log move x and the realised variance σ² (annualised with 365 days, ddof = 1), and set z = x/√T (de-meaned).
-4. Bin z into 20 equal-count bins within |z| ≤ 0.6 and average σ² in each bin.
-5. Fit σ² = σ₀² + a(z − z₀)² two ways, weighted by the bin standard errors:
-   - free slope a, compared with the predicted 0.5
-   - a fixed at 0.5, reporting χ²/dof and R²
-6. Confidence intervals come from a 14-day block bootstrap (200 reps).
-7. Repeat on three nulls built from the same data:
-   - **Shuffled**: returns randomly reordered (keeps fat tails, destroys volatility clustering)
-   - **GBM**: constant-volatility Gaussian returns
-   - **GARCH(1,1)** with Student-t innovations, fitted to the BTC returns
+Same data, with |z| ≤ 0.6, 20 quantile bins, fits weighted by bin standard errors, a 14-day block bootstrap (200 reps), and windows touching outages dropped. Null models: shuffled returns, GBM, GARCH(1,1)-t. Horizon scan from 15 minutes to 30 days.
 
-## Results
+Free slope a [95% CI], prediction 0.5:
 
-Free slope a with 95% bootstrap CI (5-minute returns, |z| ≤ 0.6). Prediction is 0.5.
+| Horizon | Real BTC | Shuffled | GBM | GARCH(1,1)-t |
+|---|---|---|---|---|
+| 1 hour | 1.278 [1.126, 1.438] | 0.321 | −0.008 | 0.880 |
+| 4 hours | 1.369 [1.143, 1.528] | 0.184 | 0.005 | 0.672 |
+| 1 day | 1.342 [0.875, 1.808] | 0.051 | 0.002 | 0.483 |
+| 5 days | 0.762 [0.435, 1.356] | 0.004 | −0.004 | 0.205 |
 
-| Horizon | Real BTC | Shuffled | GBM | GARCH(1,1)-t | χ²/dof with a = 0.5 |
-|---|---|---|---|---|---|
-| 1 hour | 1.278 [1.126, 1.438] | 0.321 | −0.008 | 0.880 | 28.2 |
-| 4 hours | 1.369 [1.143, 1.528] | 0.184 | 0.005 | 0.672 | 13.9 |
-| 1 day | 1.342 [0.875, 1.808] | 0.051 | 0.002 | 0.483 | 2.6 |
-| 5 days | 0.762 [0.435, 1.356] | 0.004 | −0.004 | 0.205 | 2.5 |
+By period (5-minute, no bootstrap):
 
+| Period | 1 hour | 4 hours | 1 day | 5 days |
+|---|---|---|---|---|
+| 2017-09 to 2021-12 | 1.379 | 1.579 | 1.139 | 0.772 |
+| 2022-01 to 2026-11 | 0.888 | 0.973 | 0.602 | 0.442 |
+
+By fit range (full period): |z| ≤ 1.0 gives 1.135 / 1.172 / 0.722 / 0.564.
+
+![Slope vs horizon](figures/fig_slope_vs_horizon.png)
+![Null models](figures/fig_nulls.png)
 ![q-variance panels](figures/fig_qvariance_panels.png)
-
 ![Linearised fits](figures/fig_linearised.png)
 
-![Null models](figures/fig_nulls.png)
+Led to: an apparently steep intraday slope, well above 0.5 and above GARCH, but strongly dependent on the period.
 
-What this shows so far:
+## 3. Daily reproduction of Orrell's BTC figure (`daily_repro/`)
 
-- BTC has a clear parabola at every horizon, which GBM doesn't, and it is much stronger than in shuffled returns, so it comes from volatility clustering rather than fat tails alone.
-- At intraday horizons the slope is well above 0.5 and above what GARCH produces, so a = 0.5 is rejected there.
-- At daily and longer horizons the intervals are wide and include 0.5.
+Challenge method on Yahoo BTC-USD, Jul 2015 – Jul 2025 (the ten years before his Wilmott July 2025 figure): T = 5…130 days in steps of 5, √252 annualisation, ddof = 0, |z| ≤ 0.6, 60 bins, 180-day block bootstrap.
 
-## Caveats
+| | σ₀ | z₀ | free slope |
+|---|---|---|---|
+| This reproduction | 0.417 [0.37, 0.47] | 0.016 [−0.05, 0.07] | 0.44 [0.31, 0.60] |
+| Orrell's curve (digitised) | ≈ 0.430 | ≈ 0.020 | |
 
-The slope depends on the period and the fit range, so none of these numbers should be read as final.
+With 365-day annualisation σ₀ = 0.505, which does not match.
 
-Free slope by subperiod (no bootstrap):
+![Daily reproduction](daily_repro/figures/btc_daily_repro.png)
 
-| Period | Step | 1 hour | 4 hours | 1 day | 5 days |
+Led to: the pipeline reproduces his daily result.
+
+## 4. Seconds-level test (`seconds/`)
+
+Mirrors the AAPL 10–60 s figure in Orrell & Qadir (SSRN 7630979). Binance aggTrades for 8 UTC days (2019-03-11, 2020-01-08, 2021-10-07, 2021-11-26, 2022-01-20, 2023-10-12, 2023-11-21, 2025-06-26), each chosen near the 15th (quiet) or 85th (volatile) percentile of its year's daily high/low range. 1-second last-trade prices, T = 10…60 s, 20 quantile bins, trimmed to the 1st–99th percentile of z, block bootstrap within day.
+
+| Day | 2019-03-11 | 2020-01-08 | 2021-10-07 | 2021-11-26 | 2022-01-20 | 2023-10-12 | 2023-11-21 | 2025-06-26 |
+|---|---|---|---|---|---|---|---|---|
+| Slope | 1.54 | 0.56 | 0.41 | 0.51 | 0.63 | 0.54 | 0.84 | 0.53 |
+
+6 of 8 days fall between 0.4 and 0.65.
+
+| Pooled | All days, raw | Day-normalised, 2019–21 | Day-normalised, 2022–26 |
+|---|---|---|---|
+| Slope | 1.13 [0.97, 1.27], χ²/dof ≈ 1300 | 0.51 [0.43, 0.58] | 0.63 [0.57, 0.69] |
+
+Bid-ask bounce checks (2 s and 5 s sampling, VWAP, bid-side, ask-side, bid/ask mid proxy, futures book mid on 2 days: 0.40 and 0.76) move single days by up to about 0.9, but every per-day slope stays below 1.2.
+
+![Seconds, day-normalised](seconds/figures/fig_seconds_pooled_normalised.png)
+![Seconds, per day](seconds/figures/fig_seconds_per_day_trim.png)
+![Bounce robustness](seconds/figures/fig_bounce_robustness.png)
+
+Led to: at seconds BTC is close to 0.5, while pooling days with very different volatility levels gives about 1.1. This suggested the steep slope in step 2 comes from pooling regimes.
+
+## 5. Pooling check on the step-2 data (`seconds/heterogeneity_check.py`)
+
+Each window's variance and z² are divided by the mean variance of its calendar month, quarter or week. Trimmed fit range (1st–99th percentile of z).
+
+| Horizon | Raw, \|z\| ≤ 0.6 | Raw, trimmed | Month-scaled | Quarter-scaled | Week-scaled |
 |---|---|---|---|---|---|
-| 2017-09 to 2021-12 | 5m | 1.379 | 1.579 | 1.139 | 0.772 |
-| 2022-01 to 2026-11 | 5m | 0.888 | 0.973 | 0.602 | 0.442 |
-| Full | 1m | 1.514 | 1.422 | 1.119 | 0.793 |
-| Full | 30m | n/a | 1.268 | 0.869 | 0.794 |
+| 1 hour | 1.278 | 0.996 | 0.659 | 0.721 | 0.548 |
+| 4 hours | 1.369 | 1.124 | 0.493 | 0.657 | 0.453 |
+| 1 day | 1.342 | 0.713 | 0.364 | 0.459 | 0.231 |
 
-Free slope by fit range (5-minute, full period):
+Caveat: the scaling uses the mean of the same period, so it looks ahead. It is a diagnostic, not a clean test.
 
-| \|z\| ≤ | 1 hour | 4 hours | 1 day | 5 days |
-|---|---|---|---|---|
-| 0.4 | 1.556 | 1.595 | 1.436 | 0.597 |
-| 0.6 | 1.278 | 1.369 | 1.342 | 0.762 |
-| 1.0 | 1.135 | 1.172 | 0.722 | 0.564 |
-| 1.5 | 1.044 | 1.012 | 0.671 | 0.629 |
+Led to: most of the steep intraday slope comes from pooling periods with different volatility levels.
 
-The 2022–2026 period sits much closer to 0.5 than 2017–2021.
+## Current conclusion
+
+Once volatility regimes are accounted for, q-variance with a slope near 0.5 holds for BTC from seconds to months. The apparent steep intraday slope is mostly a pooling effect, so how periods with different volatility levels are combined matters a lot. Preliminary.
+
+## Next
+
+- ETH
+- A clean out-of-sample regime adjustment
+- Deribit implied-vol smile vs Orrell's eq. 9 across expiries, including dailies
+- Hedging
 
 ## Running it
 
@@ -83,31 +117,44 @@ pip install -r requirements.txt
 python main.py
 ```
 
-The first run downloads about 110 monthly zips from Binance and caches them as `btc_1m.parquet`. A full run takes about a minute after that and writes `figures/` and `results.csv`.
-
-Options:
+The first run downloads the monthly Binance zips and caches `btc_1m.parquet`. Output: `figures/`, `results.csv`.
 
 | Flag | Effect |
 |---|---|
-| `--quick` | fewer bootstrap reps, coarser scan, no robustness checks (about 20 s) |
-| `--boot N` | number of bootstrap reps (default 200) |
+| `--quick` | fewer bootstrap reps, coarser scan, no robustness checks |
+| `--boot N` | bootstrap reps (default 200) |
 | `--zmax X` | fit range \|z\| ≤ X (default 0.6) |
 | `--bins uniform` | equal-width bins instead of equal-count |
 | `--ddof 0` | population variance in each window |
 | `--block-days N` | bootstrap block length in days (default 14) |
-| `--garch-dist normal` | Gaussian GARCH innovations instead of Student-t |
+| `--garch-dist normal` | Gaussian GARCH innovations |
 | `--skip-nulls` | real data only |
-| `--skip-robustness` | skip the subperiod and step checks |
+| `--skip-robustness` | skip subperiod and step checks |
 | `--show` | open the figures |
 
-## Next steps
+Daily reproduction, from `daily_repro/` (Yahoo data included in `data/`):
 
-- Compare with Orrell's daily-data benchmark (σ₀ = 0.259, z₀ = 0.021) on the same footing
-- Look into why the slope changes between 2017–2021 and 2022–2026
-- Extend to ETH and other liquid pairs
-- Move on to implied volatility (Deribit options) and hedging
+```bash
+python main.py      # results.csv, results.json
+python figure.py    # figures/btc_daily_repro.png, vs_digitised.json
+python compare.py   # R² against Orrell's digitised curve
+```
+
+Seconds-level test, from `seconds/`:
+
+```bash
+python fetch.py                # downloads aggTrades and bookTicker zips into data/raw
+python prepare.py              # builds 1-second series in data/series
+python main.py                 # results_spot.csv, results_futures.csv, figures/
+python horizon_extra.py        # horizon_extra.csv
+python heterogeneity_check.py  # step 5, heterogeneity_check.csv; needs ../btc_1m.parquet
+```
+
+`chosen_days.csv` holds the 8 days used. `select_days.py` regenerates it, but the 2019 quiet day is a near tie, so re-running it can pick a different day depending on the pandas version.
 
 ## References
 
-- D. Orrell, q-variance preprint and the [q-variance challenge](https://github.com/q-variance/challenge)
+- D. Orrell, Quantum Jump preprint
+- D. Orrell & S. Qadir, [SSRN 7630979](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7630979)
+- [q-variance challenge](https://github.com/q-variance/challenge)
 - [Binance public data](https://data.binance.vision)
