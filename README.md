@@ -108,6 +108,43 @@ Caveat: the scaling uses the mean of the same period, so it looks ahead. It is a
 
 Led to: most of the steep intraday slope comes from pooling periods with different volatility levels.
 
+## 6. Follow-up: low-trade filter, convergence, pooling (`followup/`)
+
+Run order: `low_trade.py`, `convergence.py`, `pooling.py` (shared code in `common.py`). Outputs in `followup/results/` and `followup/figures/`. Fixed-coefficient fits here are unweighted fits of σ₀ and z₀ to 20 quantile bins, as in Orrell's code; the free slope is still reported for comparison.
+
+**Low-trade filter.** Seconds with no trades are counted per window and per 5-minute block. Main filter: drop 5-minute blocks with more than 10% empty seconds. Alternatives: 5% and 20% blocks, windows with at most 10% empty seconds, windows with no empty seconds, and the same on zero 1-second returns.
+
+| Day | Empty seconds | Kept | Free slope before → after | R² (slope 0.5) before → after |
+|---|---|---|---|---|
+| 2022-01-20 | 2.8% | 99% | 0.63 → 0.63 | 0.969 → 0.968 |
+| 2023-10-12 | 10.8% | 51% | 0.54 → 0.52 | 0.907 → 0.857 |
+| 2023-11-21 | 4.3% | 91% | 0.84 → 0.81 | 0.930 → 0.937 |
+| 2025-06-26 | 8.3% | 71% | 0.53 → 0.49 | 0.859 → 0.789 |
+
+Per-day slopes move by 0.05 or less under every filter. The dip in the centre bin on quiet days stays, because it comes from windows with very few price changes (21% of centre-bin windows on 2023-10-12 have two or fewer, against 0.3–0.5% on the 2021 days), not from seconds with no trades. On 2023-10-12 the futures best bid/ask mid has no dip (slope 0.40 [0.35, 0.45], R² 0.887). The low σ₀ values in the step 4 figure (0.028, 0.045) also came partly from the standard-error weighting, which gives the centre bins most of the weight. Unweighted fits give 0.086 and 0.092.
+
+Pooled over all 8 days the slope falls from 1.13 [0.96, 1.28] to 0.80 [0.67, 0.97] (0.63 to 0.94 across the alternatives), mainly because the filter removes quiet periods and so narrows the spread of volatility levels.
+
+![Before and after](followup/figures/low_trade_before_after.png)
+
+**Convergence (method suggested by D. Orrell).** Instead of fitting the coefficient, calendar years are added to the daily sample in random order (20 orders), and the R² of the slope-0.5 curve is tracked. Daily data: T = 5…130 days, |z| ≤ 0.6, 20 quantile bins.
+
+| Years mixed | 1 | 2 | 3 | 12 |
+|---|---|---|---|---|
+| BTC, mean R² | 0.19 | 0.37 | 0.53 | 0.89 |
+| Shuffled returns | −0.34 | −0.48 | −0.67 | −1.55 |
+
+A single year has only about 280 windows, so its R² is noisy. For 50 GARCH(1,1)-t paths fitted to BTC, the full-sample R² has median 0.65 (5–95%: 0.14–0.86), and 1 of 50 reaches BTC's 0.89. For seconds data after the filter, adding days gives R² 0.88 for one day and 0.94 for all 8.
+
+![Convergence, daily](followup/figures/convergence_daily_controls.png)
+
+**Pooling.** A toy model where every regime follows q-variance exactly (variance inverse-gamma with shape 3/2, z normal given variance) shows that pooling regimes with different σ₀ steepens the pooled curve. The effect is small when log σ₀² varies by up to about 0.4 and large beyond that. On BTC:
+
+- Daily, |z| ≤ 0.6: raw pooled slope 0.58 [0.37, 0.72]. Scaled by trailing 60-day variance (no look-ahead, same share of windows): 0.53 [0.34, 0.69]. The toy predicts about 0.75 if σ₀ really varied as much as trailing variance does, so most of that variation looks like the variance noise q-variance already contains rather than separate regimes.
+- Seconds: raw pooled 0.79 [0.65, 0.97], with most single days near 0.5. The toy with the between-day spread gives 0.71. Scaling by trailing 30-minute variance over-corrects (0.43 [0.38, 0.49]), and scaling by each day's mean variance (look-ahead) gives 0.57 [0.51, 0.67].
+
+![Pooling](followup/figures/pooling.png)
+
 ## Current conclusion
 
 Once volatility regimes are accounted for, q-variance with a slope near 0.5 holds for BTC from seconds to months. The apparent steep intraday slope is mostly a pooling effect, so how periods with different volatility levels are combined matters a lot. Preliminary.
