@@ -8,6 +8,9 @@ Testing David Orrell's q-variance relation, σ²(z) = σ₀² + (z − z₀)²/2
 - **Seconds (10–60 s):** slope between 0.4 and 0.65 on 6 of 8 days; day-normalised pooled slope 0.51 [0.43, 0.58] (2019–21) and 0.63 [0.57, 0.69] (2022–26).
 - **Intraday (1 hour – 1 day):** pooling 2017–2026 in one fit gives about 1.3, but scaling each window by its month's volatility brings it to 0.36–0.66 (look-ahead caveat, see step 5).
 - **So far:** with volatility regimes accounted for, a slope near 0.5 holds from seconds to months; the steep intraday slope is mostly a pooling effect. Preliminary.
+- **Follow-up, low-trade filter:** dropping low-trade periods changes the per-day slopes on the four flagged days by at most 0.06. The dip at z = 0 comes from windows with almost no price changes. The futures mid price removes the dip on 2023-10-12 only (slope 0.40 [0.35, 0.45]). Unweighted fits change σ₀ from 0.028 to 0.086 and from 0.045 to 0.092. Pooled over the 8 days, the slope goes from 1.13 to 0.80.
+- **Follow-up, convergence (method suggested by D. Orrell):** with the coefficient fixed at 1/2, the daily R² is 0.19 for 1 year, 0.37 for 2, 0.53 for 3 and 0.89 for all 12. Shuffled returns go from −0.34 to −1.55. GARCH paths have a median of 0.65, and 1 of 50 reaches 0.89. Seconds data go from 0.88 to 0.94.
+- **Follow-up, pooling:** daily raw slope 0.58 [0.37, 0.72], and 0.53 when scaled by trailing 60-day volatility. Seconds raw slope 0.79, against a toy-model prediction of 0.71.
 
 ![Daily reproduction](daily_repro/figures/btc_daily_repro.png)
 
@@ -144,6 +147,8 @@ A single year has only about 280 windows, so its R² is noisy. For 50 GARCH(1,1)
 - Seconds: raw pooled 0.79 [0.65, 0.97], with most single days near 0.5. The toy with the between-day spread gives 0.71. Scaling by trailing 30-minute variance over-corrects (0.43 [0.38, 0.49]), and scaling by each day's mean variance (look-ahead) gives 0.57 [0.51, 0.67].
 
 ![Pooling](followup/figures/pooling.png)
+
+**In short (checks suggested by D. Orrell).** Filtering out low-trade periods barely changes the per-day slopes, and the dip at z = 0 stays, because it comes from windows where the price hardly moves. The futures mid price removes that dip on 2023-10-12, but not on the other day checked. With the coefficient fixed at 1/2, the daily data fit the q-variance curve better as more years are added, while shuffled returns get worse. GARCH paths sometimes reach a similar R², so the convergence supports the fixed 1/2 but does not rule out other models. Scaling the daily windows by trailing volatility barely changes the slope, while at the seconds scale pooling days with very different volatility still steepens it. Preliminary.
 
 ## Current conclusion
 
