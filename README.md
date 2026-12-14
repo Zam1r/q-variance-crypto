@@ -11,9 +11,8 @@ Testing David Orrell's q-variance relation, σ²(z) = σ₀² + (z − z₀)²/2
 - **Follow-up, low-trade filter:** dropping low-trade periods changes the per-day slopes on the four flagged days by at most 0.04 under the main filter (up to 0.21 under the stricter alternatives). The dip at z = 0 comes from windows with almost no price changes. The futures mid price removes the dip on 2023-10-12 only (slope 0.40 [0.35, 0.45]). Unweighted fits change σ₀ from 0.028 to 0.086 and from 0.045 to 0.092. Pooled over the 8 days, the slope goes from 1.13 to 0.80.
 - **Follow-up, convergence (method suggested by D. Orrell):** with the coefficient fixed at 1/2, the daily R² is 0.19 for 1 year, 0.37 for 2, 0.53 for 3 and 0.89 for all 12. Shuffled returns go from −0.34 to −1.55. GARCH paths have a median of 0.65, and 1 of 50 reaches 0.89. Seconds data go from 0.88 to 0.94.
 - **Follow-up, pooling:** daily raw slope 0.58 [0.37, 0.72], and 0.53 when scaled by trailing 60-day volatility. Seconds raw slope 0.79, against a toy-model prediction of 0.71.
-
-- **Follow-up, round 2 (bid-ask bounce):** the vertical line at z = 0 and the parabolas through the origin come from windows where the price only moves between two values, usually the bid and the ask one cent apart. On 2023-10-12, 34% of windows are like that. Dropping them takes the pooled seconds-scale slope from 1.13 to 0.66.
-- **ETH:** the seconds-scale results mostly carry over, but the daily convergence is weaker than for BTC (R² 0.27 with all 9 years, against 0.89 for BTC).
+- **Follow-up, round 2 (bid-ask bounce):** the vertical line at z = 0 and the parabolas through the origin come from windows where the price only moves between two values, usually the bid and the ask one cent apart. On 2023-10-12, 34% of windows are like that. Dropping them takes the pooled seconds-scale slope from 1.13 to 0.66. Figures A to F are in section 7.
+- **ETH:** the seconds-scale results mostly carry over: pooled, filtered 10–60 s data follow the fixed curve closely (R² 0.967), with free slope 0.61 [0.50, 0.69] (BTC 0.79), falling to 0.44 when scaled by the day's mean variance (BTC 0.57). The daily convergence is weaker than for BTC: with the coefficient fixed at 1/2, R² goes from 0.06 for 1 year to 0.27 for all 9 years, against 0.89 for BTC over 12 years (0.74 over the same dates). 38% of GARCH paths reach the ETH value. The daily free slope is 0.38 [0.17, 0.52] (BTC 0.58). Figures in section 8.
 
 ![Daily reproduction](daily_repro/figures/btc_daily_repro.png)
 
@@ -183,7 +182,23 @@ The same pipeline on ETH: Yahoo ETH-USD daily data for the convergence test (9 c
 - Daily convergence: with the coefficient fixed at 1/2, the R² goes from 0.06 for 1 year to 0.27 for all 9 years (BTC 0.89 over 12 years, 0.74 over the same dates). 4% of shuffled-return series and 38% of GARCH paths reach the ETH value, so the daily ETH data is not clearly separated from GARCH.
 - The low-trade filter keeps only 0.4% and 5.7% of windows on the two 2023 days checked. With the futures mid price the dip near z = 0 is largely removed on 2023-10-28 (R² 0.950 to 0.987) but only partly on 2023-08-22 (0.606 to 0.835).
 
-`eth/email_figs/` has four figures with captions (`ETH Figures.pdf`).
+The figures below are the four ETH figures in `ETH Figures.pdf` (in `eth/email_figs/`).
+
+![ETH Figure 1](eth/email_figs/src/fig1.png)
+
+ETH Figure 1. ETH variance against z for 10–60 s windows on 2023-10-28 (top) and 2023-08-22 (bottom): all spot last-trade windows (left), windows in 5-minute blocks with at most 10% of seconds without trades (middle), and the futures bid-ask mid price (right). The binned means of the trade price dip near z = 0 on both days. The low-trade filter keeps only 0.4% and 5.7% of windows, so the middle panels say little. With the mid price the dip is largely removed on 2023-10-28 (R² 0.950 to 0.987) but only partly on 2023-08-22 (0.606 to 0.835).
+
+![ETH Figure 2](eth/email_figs/src/fig2.png)
+
+ETH Figure 2. R² of the daily ETH data against the fixed q-variance curve as more calendar years are added. (a) The average rises from about 0.06 with one year to 0.27 with all 9 years, much less than the 0.89 for BTC over 12 years. (b) 4% of shuffled-return series and 38% of GARCH paths reach the ETH value. (c) Over the same dates, BTC rises to 0.74. (d) Scaled by trailing 60-day variance, the ETH average ends at −0.31.
+
+![ETH Figure 3](eth/email_figs/src/fig3.png)
+
+ETH Figure 3. ETH at 10–60 s, with the low-trade filter, on 8 days. (a) As days are added, the average R² rises from 0.61 to 0.97; (b) after scaling by trailing 30-minute variance, from 0.46 to 0.87. (c) Pooled over the 8 days the binned means follow the fixed curve closely (R² 0.967), but the free-fit coefficient is 0.61. (d) Scaling by each day's mean variance brings it to 0.44. (e) Free-fit coefficients by day and pooled, with 95% block-bootstrap intervals.
+
+![ETH Figure 4](eth/email_figs/src/fig4.png)
+
+ETH Figure 4. (a) Free-fit coefficients for BTC and ETH with 95% intervals. ETH daily: 0.38 unscaled and 0.29 after scaling by trailing volatility (BTC 0.58 and 0.53). ETH 10–60 s: 0.61 pooled (BTC 0.79), 0.44 scaled by the day's mean variance (BTC 0.57), 0.38 scaled by trailing 30-minute variance (BTC 0.43). (b) Toy model: pooling regimes that each obey q-variance exactly raises the coefficient above 1/2; it gives about 0.71 for BTC and 0.72 for ETH at the spread between days.
 
 ## Current conclusion
 
