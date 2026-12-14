@@ -12,7 +12,7 @@ Testing David Orrell's q-variance relation, σ²(z) = σ₀² + (z − z₀)²/2
 - **Follow-up, convergence (method suggested by D. Orrell):** with the coefficient fixed at 1/2, the daily R² is 0.19 for 1 year, 0.37 for 2, 0.53 for 3 and 0.89 for all 12. Shuffled returns go from −0.34 to −1.55. GARCH paths have a median of 0.65, and 1 of 50 reaches 0.89. Seconds data go from 0.88 to 0.94.
 - **Follow-up, pooling:** daily raw slope 0.58 [0.37, 0.72], and 0.53 when scaled by trailing 60-day volatility. Seconds raw slope 0.79, against a toy-model prediction of 0.71.
 - **Follow-up, round 2 (bid-ask bounce):** the vertical line at z = 0 and the parabolas through the origin come from windows where the price only moves between two values, usually the bid and the ask one cent apart. On 2023-10-12, 34% of windows are like that. Dropping them takes the pooled seconds-scale slope from 1.13 to 0.66. Figures A to F are in section 7.
-- **ETH:** the seconds-scale results mostly carry over: pooled, filtered 10–60 s data follow the fixed curve closely (R² 0.967), with free slope 0.61 [0.50, 0.69] (BTC 0.79), falling to 0.44 when scaled by the day's mean variance (BTC 0.57). The daily convergence is weaker than for BTC: with the coefficient fixed at 1/2, R² goes from 0.06 for 1 year to 0.27 for all 9 years, against 0.89 for BTC over 12 years (0.74 over the same dates). 38% of GARCH paths reach the ETH value. The daily free slope is 0.38 [0.17, 0.52] (BTC 0.58). Figures in section 8.
+- **ETH:** the seconds-scale results mostly carry over: pooled, filtered 10–60 s data follow the fixed curve closely (R² 0.967), with free slope 0.61 [0.50, 0.69] (BTC 0.79), falling to 0.44 when scaled by the day's mean variance (BTC 0.57). The low-trade filter keeps 29% of ETH windows over the 8 days (BTC 75%); without it the pooled ETH slope is 1.03 [0.90, 1.13] (BTC 1.13). The daily convergence is weaker than for BTC: with the coefficient fixed at 1/2, R² goes from 0.06 for 1 year to 0.27 for all 9 years, against 0.89 for BTC over 12 years (0.74 over the same dates). 38% of GARCH paths reach the ETH value. The daily free slope is 0.38 [0.17, 0.52] (BTC 0.58). Figures in section 8.
 
 ![Daily reproduction](daily_repro/figures/btc_daily_repro.png)
 
@@ -154,9 +154,9 @@ A single year has only about 280 windows, so its R² is noisy. For 50 GARCH(1,1)
 
 ## 7. Round 2: the vertical line and the parabolas (`followup/round2/`)
 
-If a window of one-second returns only contains two prices, every non-zero return is +d or −d and they alternate. A window that ends where it started then has z = 0 (the vertical line), and one that ends one tick away has v = (nT − 1)/(T − 1) · z², a parabola through the origin. On the 8 days, every two-price window follows this to rounding error. The two prices are the bid and the ask: in these windows over 99.9% of the trades at the lower price are sell orders and over 99.9% of the trades at the higher price are buy orders (pooled over the 8 days).
+If a window of one-second returns only contains two prices, every non-zero return is +d or −d and they alternate. A window that ends where it started then has z = 0 (the vertical line), and one that ends one tick away has v = (nT − 1)/(T − 1) · z², a parabola through the origin. On the 8 days, every two-price window follows this to rounding error. The two prices are the bid and the ask: in these windows over 99.9% of the trades at the lower price are sell orders and over 99.9% of the trades at the higher price are buy orders (pooled over the 8 days; the lowest single day is 2019-03-11 at 97% and 99%).
 
-Such windows are mostly in quiet periods. They are 34% of all windows on 2023-10-12, 23% on 2025-06-26 and 17% on 2023-11-21, and 2% or less on the other five days.
+Such windows are mostly in quiet periods. They are 34% of all windows on 2023-10-12, 23% on 2025-06-26 and 17% on 2023-11-21, and 2% or less on the other five days. These percentages are of windows in which the price moves at all; windows where it never moves (1.0% on 2023-10-12) are left out, as elsewhere in the repo.
 
 Removing them changes the pooled slope over the 8 days as follows (free-fit coefficient, 95% block-bootstrap interval):
 
@@ -178,7 +178,7 @@ Run order: `features.py`, `trades.py`, `analysis.py`, `characterise.py`, `figA.p
 
 The same pipeline on ETH: Yahoo ETH-USD daily data for the convergence test (9 calendar years, 2018 to 2026) and 8 days of Binance ETHUSDT aggTrades at the seconds scale. See `eth/README.md` for the run order and `eth/results/eth_vs_btc.csv` for the side-by-side table.
 
-- Seconds scale: pooled, filtered data follow the fixed curve closely (R² 0.967), with free slope 0.61 [0.50, 0.69] (BTC 0.79). Scaling by the day's mean variance gives 0.44 and by trailing 30-minute variance 0.38.
+- Seconds scale: pooled, filtered data follow the fixed curve closely (R² 0.967), with free slope 0.61 [0.50, 0.69] (BTC 0.79). The filter keeps 29% of ETH windows over the 8 days (BTC 75%), and without it the pooled slope is 1.03 [0.90, 1.13] (BTC 1.13). Seven of the eight single ETH days have a free slope between 0.23 and 0.49, and the pooled value is above 1/2. Scaling by the day's mean variance gives 0.44 and by trailing 30-minute variance 0.38.
 - Daily convergence: with the coefficient fixed at 1/2, the R² goes from 0.06 for 1 year to 0.27 for all 9 years (BTC 0.89 over 12 years, 0.74 over the same dates). 4% of shuffled-return series and 38% of GARCH paths reach the ETH value, so the daily ETH data is not clearly separated from GARCH.
 - The low-trade filter keeps only 0.4% and 5.7% of windows on the two 2023 days checked. With the futures mid price the dip near z = 0 is largely removed on 2023-10-28 (R² 0.950 to 0.987) but only partly on 2023-08-22 (0.606 to 0.835).
 
