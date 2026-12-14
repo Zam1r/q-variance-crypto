@@ -1,0 +1,113 @@
+    windows  two_price  two_price_net0  two_price_odd  single_jump  net0_all  net0_3plus  le2_moves  one_dominant_jump  near_zero_abs_z_lt_0p01         day      kind               series
+0     21139     0.0149          0.0083         0.0066       0.0023    0.0508      0.0424     0.0124             0.0307                   0.1203  2019-03-11     quiet      spot last trade
+1     21145     0.0036          0.0021         0.0015       0.0009    0.0077      0.0055     0.0025             0.0140                   0.0314  2020-01-08  volatile      spot last trade
+2     21162     0.0026          0.0011         0.0015       0.0001    0.0054      0.0043     0.0008             0.0347                   0.0335  2021-10-07     quiet      spot last trade
+3     21162     0.0043          0.0022         0.0021       0.0001    0.0059      0.0037     0.0008             0.0375                   0.0123  2021-11-26  volatile      spot last trade
+4     21154     0.0188          0.0099         0.0088       0.0009    0.0194      0.0095     0.0053             0.0742                   0.0677  2022-01-20  volatile      spot last trade
+5     20942     0.3405          0.1823         0.1582       0.0152    0.1871      0.0048     0.0611             0.2319                   0.3670  2023-10-12     quiet      spot last trade
+6     21135     0.1677          0.0842         0.0835       0.0041    0.0888      0.0046     0.0203             0.1700                   0.1327  2023-11-21  volatile      spot last trade
+7     21128     0.2317          0.1208         0.1109       0.0057    0.1261      0.0053     0.0284             0.2336                   0.2658  2025-06-26     quiet      spot last trade
+8     17722     0.1691          0.0044         0.1647       0.1647    0.0142      0.0098     0.3206             0.1014                   0.0507  2023-10-12     quiet  futures bid-ask mid
+9     21050     0.1658          0.0898         0.0760       0.0085    0.1009      0.0111     0.0360             0.1722                   0.1997  2023-10-12     quiet   futures last trade
+10    19876     0.0811          0.0035         0.0776       0.0774    0.0150      0.0115     0.1610             0.0746                   0.0387  2023-11-21  volatile  futures bid-ask mid
+11    21135     0.0619          0.0317         0.0302       0.0024    0.0430      0.0113     0.0126             0.1128                   0.0740  2023-11-21  volatile   futures last trade
+none 2019-03-11 kept=1.00 a=1.54 R2=0.531 s0=0.751
+none 2020-01-08 kept=1.00 a=0.56 R2=0.986 s0=0.641
+none 2021-10-07 kept=1.00 a=0.41 R2=0.931 s0=0.459
+none 2021-11-26 kept=1.00 a=0.51 R2=0.992 s0=0.611
+none 2022-01-20 kept=1.00 a=0.63 R2=0.969 s0=0.389
+none 2023-10-12 kept=1.00 a=0.54 R2=0.907 s0=0.086
+none 2023-11-21 kept=1.00 a=0.84 R2=0.930 s0=0.322
+none 2025-06-26 kept=1.00 a=0.53 R2=0.859 s0=0.092
+none pooled_all_8_days kept=1.00 a=1.13 R2=0.888 s0=0.480
+none pooled_2017-21 kept=1.00 a=0.53 R2=0.986 s0=0.630
+none pooled_2022-26 kept=1.00 a=0.91 R2=0.909 s0=0.255
+ge3_distinct_prices 2019-03-11 kept=0.99 a=1.46 R2=0.560 s0=0.756
+ge3_distinct_prices 2020-01-08 kept=1.00 a=0.55 R2=0.987 s0=0.642
+ge3_distinct_prices 2021-10-07 kept=1.00 a=0.40 R2=0.931 s0=0.460
+ge3_distinct_prices 2021-11-26 kept=1.00 a=0.50 R2=0.993 s0=0.612
+ge3_distinct_prices 2022-01-20 kept=0.98 a=0.60 R2=0.976 s0=0.392
+ge3_distinct_prices 2023-10-12 kept=0.66 a=0.39 R2=0.848 s0=0.099
+ge3_distinct_prices 2023-11-21 kept=0.83 a=0.65 R2=0.963 s0=0.345
+ge3_distinct_prices 2025-06-26 kept=0.77 a=0.36 R2=0.739 s0=0.097
+ge3_distinct_prices pooled_all_8_days kept=0.90 a=0.66 R2=0.963 s0=0.505
+ge3_distinct_prices pooled_2017-21 kept=0.99 a=0.52 R2=0.990 s0=0.632
+ge3_distinct_prices pooled_2022-26 kept=0.81 a=0.63 R2=0.968 s0=0.283
+drop_pure_alternation 2019-03-11 kept=0.99 a=1.46 R2=0.559 s0=0.755
+drop_pure_alternation 2020-01-08 kept=1.00 a=0.55 R2=0.987 s0=0.642
+drop_pure_alternation 2021-10-07 kept=1.00 a=0.40 R2=0.931 s0=0.460
+drop_pure_alternation 2021-11-26 kept=1.00 a=0.50 R2=0.993 s0=0.612
+drop_pure_alternation 2022-01-20 kept=0.98 a=0.60 R2=0.976 s0=0.392
+drop_pure_alternation 2023-10-12 kept=0.67 a=0.40 R2=0.858 s0=0.098
+drop_pure_alternation 2023-11-21 kept=0.84 a=0.65 R2=0.962 s0=0.344
+drop_pure_alternation 2025-06-26 kept=0.77 a=0.36 R2=0.748 s0=0.097
+drop_pure_alternation pooled_all_8_days kept=0.91 a=0.66 R2=0.961 s0=0.505
+drop_pure_alternation pooled_2017-21 kept=0.99 a=0.52 R2=0.990 s0=0.632
+drop_pure_alternation pooled_2022-26 kept=0.82 a=0.64 R2=0.967 s0=0.281
+drop_jump_dominated 2019-03-11 kept=0.97 a=1.65 R2=0.493 s0=0.759
+drop_jump_dominated 2020-01-08 kept=0.99 a=0.55 R2=0.986 s0=0.644
+drop_jump_dominated 2021-10-07 kept=0.97 a=0.39 R2=0.907 s0=0.463
+drop_jump_dominated 2021-11-26 kept=0.96 a=0.49 R2=0.990 s0=0.619
+drop_jump_dominated 2022-01-20 kept=0.92 a=0.60 R2=0.977 s0=0.400
+drop_jump_dominated 2023-10-12 kept=0.75 a=0.43 R2=0.700 s0=0.074
+drop_jump_dominated 2023-11-21 kept=0.83 a=0.81 R2=0.932 s0=0.348
+drop_jump_dominated 2025-06-26 kept=0.76 a=0.43 R2=0.547 s0=0.076
+drop_jump_dominated pooled_all_8_days kept=0.89 a=0.86 R2=0.899 s0=0.505
+drop_jump_dominated pooled_2017-21 kept=0.97 a=0.52 R2=0.983 s0=0.637
+drop_jump_dominated pooled_2022-26 kept=0.82 a=0.86 R2=0.918 s0=0.275
+range_gt_3_cents 2019-03-11 kept=0.98 a=1.41 R2=0.581 s0=0.759
+range_gt_3_cents 2020-01-08 kept=0.99 a=0.55 R2=0.988 s0=0.643
+range_gt_3_cents 2021-10-07 kept=1.00 a=0.40 R2=0.930 s0=0.460
+range_gt_3_cents 2021-11-26 kept=0.99 a=0.50 R2=0.993 s0=0.613
+range_gt_3_cents 2022-01-20 kept=0.98 a=0.60 R2=0.976 s0=0.393
+range_gt_3_cents 2023-10-12 kept=0.66 a=0.39 R2=0.847 s0=0.099
+range_gt_3_cents 2023-11-21 kept=0.83 a=0.64 R2=0.964 s0=0.346
+range_gt_3_cents 2025-06-26 kept=0.76 a=0.36 R2=0.737 s0=0.097
+range_gt_3_cents pooled_all_8_days kept=0.90 a=0.65 R2=0.964 s0=0.506
+range_gt_3_cents pooled_2017-21 kept=0.99 a=0.51 R2=0.992 s0=0.633
+range_gt_3_cents pooled_2022-26 kept=0.81 a=0.63 R2=0.968 s0=0.283
+drop_net_zero_windows 2019-03-11 kept=0.95 a=1.38 R2=0.576 s0=0.761
+drop_net_zero_windows 2020-01-08 kept=0.99 a=0.55 R2=0.989 s0=0.643
+drop_net_zero_windows 2021-10-07 kept=0.99 a=0.41 R2=0.931 s0=0.459
+drop_net_zero_windows 2021-11-26 kept=0.99 a=0.50 R2=0.993 s0=0.612
+drop_net_zero_windows 2022-01-20 kept=0.98 a=0.61 R2=0.972 s0=0.390
+drop_net_zero_windows 2023-10-12 kept=0.81 a=0.50 R2=0.876 s0=0.090
+drop_net_zero_windows 2023-11-21 kept=0.91 a=0.77 R2=0.942 s0=0.329
+drop_net_zero_windows 2025-06-26 kept=0.87 a=0.47 R2=0.809 s0=0.093
+drop_net_zero_windows pooled_all_8_days kept=0.94 a=0.73 R2=0.930 s0=0.493
+drop_net_zero_windows pooled_2017-21 kept=0.98 a=0.52 R2=0.991 s0=0.632
+drop_net_zero_windows pooled_2022-26 kept=0.89 a=0.74 R2=0.940 s0=0.268
+lowtrade_5min_blocks_le10pct_empty 2019-03-11 kept=0.06 a=1.28 R2=0.603 s0=1.009
+lowtrade_5min_blocks_le10pct_empty 2020-01-08 kept=0.84 a=0.53 R2=0.991 s0=0.681
+lowtrade_5min_blocks_le10pct_empty 2021-10-07 kept=1.00 a=0.41 R2=0.931 s0=0.459
+lowtrade_5min_blocks_le10pct_empty 2021-11-26 kept=1.00 a=0.51 R2=0.992 s0=0.611
+lowtrade_5min_blocks_le10pct_empty 2022-01-20 kept=0.99 a=0.63 R2=0.968 s0=0.391
+lowtrade_5min_blocks_le10pct_empty 2023-10-12 kept=0.51 a=0.52 R2=0.857 s0=0.105
+lowtrade_5min_blocks_le10pct_empty 2023-11-21 kept=0.91 a=0.81 R2=0.937 s0=0.334
+lowtrade_5min_blocks_le10pct_empty 2025-06-26 kept=0.71 a=0.49 R2=0.789 s0=0.098
+lowtrade_5min_blocks_le10pct_empty pooled_all_8_days kept=0.75 a=0.80 R2=0.936 s0=0.464
+lowtrade_5min_blocks_le10pct_empty pooled_2017-21 kept=0.72 a=0.52 R2=0.995 s0=0.598
+lowtrade_5min_blocks_le10pct_empty pooled_2022-26 kept=0.78 a=0.76 R2=0.943 s0=0.289
+lowtrade_and_ge3_distinct 2019-03-11 kept=0.06 a=1.22 R2=0.618 s0=1.011
+lowtrade_and_ge3_distinct 2020-01-08 kept=0.83 a=0.53 R2=0.992 s0=0.682
+lowtrade_and_ge3_distinct 2021-10-07 kept=1.00 a=0.40 R2=0.931 s0=0.460
+lowtrade_and_ge3_distinct 2021-11-26 kept=1.00 a=0.50 R2=0.993 s0=0.612
+lowtrade_and_ge3_distinct 2022-01-20 kept=0.97 a=0.60 R2=0.976 s0=0.394
+lowtrade_and_ge3_distinct 2023-10-12 kept=0.39 a=0.36 R2=0.731 s0=0.114
+lowtrade_and_ge3_distinct 2023-11-21 kept=0.77 a=0.63 R2=0.971 s0=0.360
+lowtrade_and_ge3_distinct 2025-06-26 kept=0.56 a=0.35 R2=0.689 s0=0.106
+lowtrade_and_ge3_distinct pooled_all_8_days kept=0.70 a=0.63 R2=0.974 s0=0.481
+lowtrade_and_ge3_distinct pooled_2017-21 kept=0.72 a=0.51 R2=0.996 s0=0.599
+lowtrade_and_ge3_distinct pooled_2022-26 kept=0.67 a=0.61 R2=0.979 s0=0.310
+futures bid-ask mid 2023-10-12 none kept=1.00 a=0.40 R2=0.887 s0=0.138
+futures bid-ask mid 2023-10-12 ge3_distinct_prices kept=0.83 a=0.34 R2=0.769 s0=0.145
+futures bid-ask mid 2023-10-12 drop_pure_alternation kept=1.00 a=0.40 R2=0.885 s0=0.138
+futures last trade 2023-10-12 none kept=1.00 a=0.54 R2=0.913 s0=0.132
+futures last trade 2023-10-12 ge3_distinct_prices kept=0.83 a=0.40 R2=0.897 s0=0.140
+futures last trade 2023-10-12 drop_pure_alternation kept=0.84 a=0.40 R2=0.902 s0=0.140
+futures bid-ask mid 2023-11-21 none kept=1.00 a=0.76 R2=0.923 s0=0.380
+futures bid-ask mid 2023-11-21 ge3_distinct_prices kept=0.92 a=0.70 R2=0.943 s0=0.396
+futures bid-ask mid 2023-11-21 drop_pure_alternation kept=1.00 a=0.75 R2=0.924 s0=0.381
+futures last trade 2023-11-21 none kept=1.00 a=0.85 R2=0.909 s0=0.369
+futures last trade 2023-11-21 ge3_distinct_prices kept=0.94 a=0.75 R2=0.926 s0=0.380
+futures last trade 2023-11-21 drop_pure_alternation kept=0.94 a=0.75 R2=0.925 s0=0.380

@@ -1,0 +1,12 @@
+spot 2019-01-06 {'unit': 'ms', 'n_rows': 178633, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86398, 'max_gap_s': 13}
+spot 2020-04-29 {'unit': 'ms', 'n_rows': 348182, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86398, 'max_gap_s': 17}
+spot 2021-10-08 {'unit': 'ms', 'n_rows': 836276, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 6}
+spot 2021-09-26 {'unit': 'ms', 'n_rows': 1117307, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 9}
+spot 2022-04-26 {'unit': 'ms', 'n_rows': 560738, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 8}
+spot 2023-10-28 {'unit': 'ms', 'n_rows': 253934, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 15}
+spot 2023-08-22 {'unit': 'ms', 'n_rows': 374668, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 19}
+spot 2025-05-05 {'unit': 'us', 'n_rows': 624451, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86397, 'max_gap_s': 11}
+um 2023-10-28 {'unit': 'ms', 'n_rows': 373156, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 9}
+book 2023-10-28 {'unit': 'ms', 'n_rows': 5238273, 'median_spread': 0.009999999999990905, 'max_gap_s': 3}
+um 2023-08-22 {'unit': 'ms', 'n_rows': 1071391, 'n_dropped_outside_day': 0, 'first_sec': 0, 'last_sec': 86399, 'max_gap_s': 10}
+book 2023-08-22 {'unit': 'ms', 'n_rows': 8260840, 'median_spread': 0.009999999999990905, 'max_gap_s': 2}

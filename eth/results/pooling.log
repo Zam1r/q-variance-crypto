@@ -1,0 +1,38 @@
+                                                                      analysis        n         a      a_lo      a_hi  R2_fixed     R2_lo     R2_hi        s0                  zr
+0                                                             daily raw pooled   2493.0  0.381863  0.173722  0.515696  0.232815 -0.391327  0.620848  0.523339                 0.6
+1                                                             daily raw pooled   2493.0  0.230306  0.152149  0.315075 -0.478522 -3.062738  0.686153  0.433488                trim
+2                                        daily scaled by trailing 60d variance   2493.0  0.238149  0.184089  0.297219 -0.307199 -1.859247  0.667384  0.679323                trim
+3   daily scaled by trailing 60d variance, |zs|<=0.96 (same share as |z|<=0.6)   2493.0  0.293255  0.168964  0.502781  0.207308 -0.336237  0.614068  0.823599  0.9564455470877927
+4                                          daily raw, trailing-vol tercile low    840.0  0.496339  0.277583  0.780591  0.563096 -0.033769  0.660418  0.408427                 0.6
+5                                          daily raw, trailing-vol tercile low    840.0  0.223378  0.128691  0.301403 -0.623015 -4.402420  0.390084  0.327860                trim
+6                                          daily raw, trailing-vol tercile mid    824.0  0.238982  0.000798  0.430147 -0.293868 -0.655579  0.226596  0.540591                 0.6
+7                                          daily raw, trailing-vol tercile mid    824.0  0.188602  0.092690  0.312775 -0.971761 -3.274233  0.753614  0.446276                trim
+8                                         daily raw, trailing-vol tercile high    829.0  0.102369 -0.158795  0.528948 -0.095154 -0.585639  0.310334  0.627152                 0.6
+9                                         daily raw, trailing-vol tercile high    829.0  0.179625  0.093246  0.322331 -1.756104 -6.753673  0.663349  0.512200                trim
+10                   toy: exact q-variance, one sigma0 (daily-sized sample x5)      NaN  0.479606       NaN       NaN  0.842249       NaN       NaN       NaN                 0.6
+11   toy: exact q-variance, sigma0^2 = trailing 60d var / 2 per window, pooled      NaN  0.666267       NaN       NaN  0.704926       NaN       NaN       NaN                 0.6
+12                   toy: exact q-variance, one sigma0 (daily-sized sample x5)      NaN  0.496182       NaN       NaN  0.989905       NaN       NaN       NaN                trim
+13   toy: exact q-variance, sigma0^2 = trailing 60d var / 2 per window, pooled      NaN  0.622924       NaN       NaN  0.937937       NaN       NaN       NaN                trim
+14                               toy: same, each window scaled by its sigma0^2      NaN  0.512599       NaN       NaN  0.961599       NaN       NaN       NaN                trim
+15                                        seconds raw pooled, 8 days, filtered  48420.0  0.608559  0.504273  0.686169  0.966786  0.862199  0.986198  0.812340                trim
+16                        seconds scaled by trailing 30-min variance, filtered  48420.0  0.383089  0.343421  0.422094  0.870850  0.732260  0.939438  0.809789                trim
+17              seconds scaled by own-day mean variance (look-ahead), filtered  48420.0  0.442338  0.391320  0.486163  0.959487  0.845424  0.982855  0.728856                trim
+18                                                      seconds 2019-01-06 raw    734.0  0.289991  0.116629  0.404185  0.261123 -1.544587  0.610841  1.843537                trim
+19                       seconds 2019-01-06 scaled by trailing 30-min variance    734.0  0.418993  0.193609  0.484897  0.655053 -0.972693  0.795326  1.114238                trim
+20                                                      seconds 2020-04-29 raw   4340.0  0.491652  0.323532  0.610116  0.814567  0.546707  0.965340  1.369898                trim
+21                       seconds 2020-04-29 scaled by trailing 30-min variance   4340.0  0.583877  0.352733  0.800517  0.822952  0.687524  0.929238  1.070324                trim
+22                                                      seconds 2021-10-08 raw  15795.0  0.468750  0.401270  0.537410  0.985912  0.917893  0.990540  0.536820                trim
+23                       seconds 2021-10-08 scaled by trailing 30-min variance  15795.0  0.453156  0.394515  0.504998  0.968079  0.886672  0.988391  0.790461                trim
+24                                                      seconds 2021-09-26 raw  15209.0  0.464760  0.356287  0.555102  0.951364  0.688828  0.981631  0.915589                trim
+25                       seconds 2021-09-26 scaled by trailing 30-min variance  15209.0  0.339695  0.300763  0.372508  0.582242  0.311531  0.737876  0.777744                trim
+26                                                      seconds 2022-04-26 raw   7937.0  0.233971  0.185301  0.321019 -0.559678 -2.081084  0.341717  0.510839                trim
+27                       seconds 2022-04-26 scaled by trailing 30-min variance   7937.0  0.244203  0.182981  0.295821 -0.312433 -1.670703  0.427850  0.661420                trim
+28                                                      seconds 2023-10-28 raw     74.0  0.439112  0.439112  0.439112  0.988398  0.988398  0.988398  0.027209                trim
+29                       seconds 2023-10-28 scaled by trailing 30-min variance     74.0  0.843028  0.843028  0.843028  0.825920  0.825920  0.825920  0.263829                trim
+30                                                      seconds 2023-08-22 raw   1176.0  0.606320  0.173635  1.041749  0.376765  0.243977  0.915907  0.986716                trim
+31                       seconds 2023-08-22 scaled by trailing 30-min variance   1176.0  0.388723  0.135848  0.718320  0.687361  0.445320  0.932153  0.814308                trim
+32                                                      seconds 2025-05-05 raw   3155.0  0.386534  0.247227  0.601500  0.737097 -0.363084  0.952889  0.389521                trim
+33                       seconds 2025-05-05 scaled by trailing 30-min variance   3155.0  0.297924  0.231243  0.397411  0.369164 -0.412475  0.948584  0.731789                trim
+34          toy seconds: sigma0^2 = trailing 30-min var / 2 per window, pooled      NaN  0.826868       NaN       NaN  0.873330       NaN       NaN       NaN                trim
+35                    toy seconds: sigma0^2 = day mean var / 2 per day, pooled      NaN  0.718140       NaN       NaN  0.927828       NaN       NaN       NaN                trim
+{'daily': 0.678668686923677, 'seconds_trailing': 0.8940585671007268, 'seconds_day': 0.7153611199087797}

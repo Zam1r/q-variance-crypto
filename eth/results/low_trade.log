@@ -1,0 +1,87 @@
+none pooled_all kept=1.00 a=1.03 [0.90,1.13] R2=0.842 s0=0.588
+none pooled_2017-21 kept=1.00 a=0.69 [0.61,0.77] R2=0.932 s0=0.794
+none pooled_2022-26 kept=1.00 a=0.70 [0.66,0.78] R2=0.909 s0=0.268
+none 2019-01-06 kept=1.00 a=1.00 [0.91,1.09] R2=0.763 s0=0.975
+none 2020-04-29 kept=1.00 a=0.73 [0.55,0.88] R2=0.871 s0=0.785
+none 2021-10-08 kept=1.00 a=0.47 [0.41,0.53] R2=0.985 s0=0.509
+none 2021-09-26 kept=1.00 a=0.50 [0.39,0.60] R2=0.963 s0=0.830
+none 2022-04-26 kept=1.00 a=0.49 [0.42,0.58] R2=0.852 s0=0.372
+none 2023-10-28 kept=1.00 a=0.65 [0.55,0.72] R2=0.950 s0=0.113
+none 2023-08-22 kept=1.00 a=0.80 [0.67,1.02] R2=0.606 s0=0.255
+none 2025-05-05 kept=1.00 a=0.45 [0.41,0.50] R2=0.878 s0=0.248
+block5m_empty<=10% (primary) pooled_all kept=0.29 a=0.61 [0.50,0.69] R2=0.967 s0=0.810
+block5m_empty<=10% (primary) pooled_2017-21 kept=0.43 a=0.63 [0.56,0.71] R2=0.940 s0=0.886
+block5m_empty<=10% (primary) pooled_2022-26 kept=0.15 a=0.34 [0.27,0.45] R2=0.433 s0=0.534
+block5m_empty<=10% (primary) 2019-01-06 kept=0.03 a=0.29 [0.13,0.40] R2=0.261 s0=1.844
+block5m_empty<=10% (primary) 2020-04-29 kept=0.21 a=0.49 [0.32,0.60] R2=0.815 s0=1.370
+block5m_empty<=10% (primary) 2021-10-08 kept=0.77 a=0.46 [0.41,0.53] R2=0.984 s0=0.537
+block5m_empty<=10% (primary) 2021-09-26 kept=0.73 a=0.46 [0.37,0.57] R2=0.949 s0=0.918
+block5m_empty<=10% (primary) 2022-04-26 kept=0.39 a=0.24 [0.19,0.33] R2=-0.380 s0=0.508
+block5m_empty<=10% (primary) 2023-10-28 kept=0.00 a=0.44 [0.44,0.44] R2=0.988 s0=0.027
+block5m_empty<=10% (primary) 2023-08-22 kept=0.06 a=0.61 [0.13,1.02] R2=0.377 s0=0.987
+block5m_empty<=10% (primary) 2025-05-05 kept=0.15 a=0.39 [0.24,0.59] R2=0.737 s0=0.390
+block5m_empty<=5% pooled_all kept=0.17 a=0.57 [0.46,0.65] R2=0.936 s0=0.950
+block5m_empty<=5% pooled_2017-21 kept=0.26 a=0.58 [0.50,0.66] R2=0.919 s0=1.018
+block5m_empty<=5% pooled_2022-26 kept=0.08 a=0.31 [0.21,0.42] R2=0.552 s0=0.653
+block5m_empty<=5% 2019-01-06 kept=0.02 a=0.19 [0.06,0.32] R2=-0.881 s0=1.854
+block5m_empty<=5% 2020-04-29 kept=0.13 a=0.38 [0.29,0.51] R2=0.666 s0=1.351
+block5m_empty<=5% 2021-10-08 kept=0.43 a=0.45 [0.38,0.52] R2=0.985 s0=0.605
+block5m_empty<=5% 2021-09-26 kept=0.46 a=0.44 [0.34,0.51] R2=0.927 s0=1.047
+block5m_empty<=5% 2022-04-26 kept=0.25 a=0.21 [0.16,0.31] R2=-0.933 s0=0.572
+block5m_empty<=5% 2023-08-22 kept=0.01 a=0.47 [0.17,0.66] R2=0.395 s0=1.783
+block5m_empty<=5% 2025-05-05 kept=0.05 a=0.51 [0.23,0.77] R2=0.954 s0=0.480
+block5m_empty<=20% pooled_all kept=0.49 a=0.70 [0.60,0.79] R2=0.944 s0=0.689
+block5m_empty<=20% pooled_2017-21 kept=0.61 a=0.66 [0.56,0.75] R2=0.941 s0=0.823
+block5m_empty<=20% pooled_2022-26 kept=0.37 a=0.50 [0.43,0.57] R2=0.861 s0=0.399
+block5m_empty<=20% 2019-01-06 kept=0.09 a=0.51 [0.31,0.78] R2=0.884 s0=1.543
+block5m_empty<=20% 2020-04-29 kept=0.37 a=0.53 [0.39,0.69] R2=0.766 s0=1.149
+block5m_empty<=20% 2021-10-08 kept=1.00 a=0.47 [0.41,0.53] R2=0.984 s0=0.509
+block5m_empty<=20% 2021-09-26 kept=0.98 a=0.50 [0.39,0.59] R2=0.963 s0=0.837
+block5m_empty<=20% 2022-04-26 kept=0.72 a=0.38 [0.30,0.47] R2=0.626 s0=0.418
+block5m_empty<=20% 2023-10-28 kept=0.04 a=0.56 [0.31,0.79] R2=0.801 s0=0.348
+block5m_empty<=20% 2023-08-22 kept=0.24 a=0.96 [0.64,1.19] R2=0.523 s0=0.509
+block5m_empty<=20% 2025-05-05 kept=0.48 a=0.41 [0.34,0.48] R2=0.840 s0=0.300
+window_empty<=10% pooled_all kept=0.39 a=0.68 [0.57,0.75] R2=0.954 s0=0.764
+window_empty<=10% pooled_2017-21 kept=0.51 a=0.61 [0.54,0.70] R2=0.957 s0=0.893
+window_empty<=10% pooled_2022-26 kept=0.28 a=0.54 [0.43,0.61] R2=0.817 s0=0.444
+window_empty<=10% 2019-01-06 kept=0.12 a=0.45 [0.35,0.59] R2=0.864 s0=1.518
+window_empty<=10% 2020-04-29 kept=0.31 a=0.45 [0.34,0.60] R2=0.742 s0=1.209
+window_empty<=10% 2021-10-08 kept=0.81 a=0.45 [0.40,0.51] R2=0.979 s0=0.535
+window_empty<=10% 2021-09-26 kept=0.79 a=0.45 [0.35,0.54] R2=0.942 s0=0.896
+window_empty<=10% 2022-04-26 kept=0.53 a=0.34 [0.26,0.41] R2=0.387 s0=0.457
+window_empty<=10% 2023-10-28 kept=0.06 a=0.62 [0.44,0.81] R2=0.871 s0=0.315
+window_empty<=10% 2023-08-22 kept=0.17 a=0.95 [0.61,1.15] R2=0.513 s0=0.626
+window_empty<=10% 2025-05-05 kept=0.35 a=0.41 [0.31,0.49] R2=0.832 s0=0.328
+window_no_empty_seconds pooled_all kept=0.19 a=0.62 [0.53,0.71] R2=0.966 s0=0.926
+window_no_empty_seconds pooled_2017-21 kept=0.26 a=0.57 [0.50,0.63] R2=0.970 s0=1.038
+window_no_empty_seconds pooled_2022-26 kept=0.11 a=0.55 [0.39,0.68] R2=0.749 s0=0.570
+window_no_empty_seconds 2019-01-06 kept=0.05 a=0.42 [0.22,0.64] R2=0.604 s0=1.750
+window_no_empty_seconds 2020-04-29 kept=0.15 a=0.43 [0.31,0.58] R2=0.950 s0=1.443
+window_no_empty_seconds 2021-10-08 kept=0.39 a=0.49 [0.41,0.58] R2=0.988 s0=0.616
+window_no_empty_seconds 2021-09-26 kept=0.45 a=0.42 [0.32,0.52] R2=0.876 s0=1.061
+window_no_empty_seconds 2022-04-26 kept=0.25 a=0.28 [0.23,0.41] R2=0.091 s0=0.538
+window_no_empty_seconds 2023-10-28 kept=0.02 a=0.65 [0.31,0.91] R2=0.736 s0=0.440
+window_no_empty_seconds 2023-08-22 kept=0.05 a=1.18 [0.64,1.33] R2=0.419 s0=1.095
+window_no_empty_seconds 2025-05-05 kept=0.13 a=0.50 [0.35,0.59] R2=0.914 s0=0.392
+block5m_zero_returns<=50% pooled_all kept=0.55 a=0.66 [0.58,0.73] R2=0.954 s0=0.725
+block5m_zero_returns<=50% pooled_2017-21 kept=0.75 a=0.65 [0.57,0.71] R2=0.946 s0=0.835
+block5m_zero_returns<=50% pooled_2022-26 kept=0.35 a=0.45 [0.38,0.50] R2=0.825 s0=0.416
+block5m_zero_returns<=50% 2019-01-06 kept=0.39 a=0.70 [0.58,0.78] R2=0.901 s0=1.225
+block5m_zero_returns<=50% 2020-04-29 kept=0.60 a=0.63 [0.47,0.79] R2=0.873 s0=0.963
+block5m_zero_returns<=50% 2021-10-08 kept=1.00 a=0.47 [0.41,0.53] R2=0.985 s0=0.509
+block5m_zero_returns<=50% 2021-09-26 kept=1.00 a=0.50 [0.39,0.60] R2=0.963 s0=0.830
+block5m_zero_returns<=50% 2022-04-26 kept=0.67 a=0.35 [0.29,0.42] R2=0.554 s0=0.433
+block5m_zero_returns<=50% 2023-10-28 kept=0.05 a=0.55 [0.28,0.74] R2=0.815 s0=0.335
+block5m_zero_returns<=50% 2023-08-22 kept=0.21 a=0.57 [0.36,0.75] R2=0.491 s0=0.564
+block5m_zero_returns<=50% 2025-05-05 kept=0.46 a=0.37 [0.32,0.45] R2=0.792 s0=0.306
+window_zero_returns<=50% pooled_all kept=0.61 a=0.64 [0.57,0.72] R2=0.959 s0=0.717
+window_zero_returns<=50% pooled_2017-21 kept=0.77 a=0.60 [0.53,0.68] R2=0.964 s0=0.856
+window_zero_returns<=50% pooled_2022-26 kept=0.44 a=0.47 [0.40,0.51] R2=0.854 s0=0.380
+window_zero_returns<=50% 2019-01-06 kept=0.52 a=0.67 [0.61,0.75] R2=0.920 s0=1.196
+window_zero_returns<=50% 2020-04-29 kept=0.63 a=0.56 [0.41,0.71] R2=0.894 s0=0.953
+window_zero_returns<=50% 2021-10-08 kept=0.96 a=0.46 [0.39,0.50] R2=0.985 s0=0.517
+window_zero_returns<=50% 2021-09-26 kept=0.97 a=0.48 [0.38,0.58] R2=0.964 s0=0.841
+window_zero_returns<=50% 2022-04-26 kept=0.70 a=0.33 [0.28,0.39] R2=0.547 s0=0.423
+window_zero_returns<=50% 2023-10-28 kept=0.18 a=0.48 [0.40,0.62] R2=0.941 s0=0.210
+window_zero_returns<=50% 2023-08-22 kept=0.32 a=0.74 [0.48,0.91] R2=0.566 s0=0.455
+window_zero_returns<=50% 2025-05-05 kept=0.55 a=0.33 [0.28,0.39] R2=0.676 s0=0.301
