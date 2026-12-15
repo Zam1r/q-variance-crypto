@@ -198,7 +198,7 @@ ETH Figure 3. ETH at 10–60 s, with the low-trade filter, on 8 days. (a) As day
 
 ![ETH Figure 4](eth/email_figs/src/fig4.png)
 
-ETH Figure 4. (a) Free-fit coefficients for BTC and ETH with 95% intervals. ETH daily: 0.38 unscaled and 0.29 after scaling by trailing volatility (BTC 0.58 and 0.53). ETH 10–60 s: 0.61 pooled (BTC 0.79), 0.44 scaled by the day's mean variance (BTC 0.57), 0.38 scaled by trailing 30-minute variance (BTC 0.43). (b) Toy model: pooling regimes that each obey q-variance exactly raises the coefficient above 1/2; it gives about 0.71 for BTC and 0.72 for ETH at the spread between days.
+ETH Figure 4. (a) Free-fit coefficients for BTC and ETH with 95% intervals. ETH daily: 0.38 unscaled and 0.29 after scaling by trailing volatility (BTC 0.58 and 0.53). ETH 10–60 s: 0.61 pooled (BTC 0.79), 0.44 scaled by the day's mean variance (BTC 0.57), 0.38 scaled by trailing 30-minute variance (BTC 0.43). (b) Toy model: pooling regimes that each obey q-variance exactly raises the coefficient above 1/2; at the spread between days, the curve gives about 0.82 for BTC and 0.69 for ETH, and running the toy model on each asset's 8 actual day variances gives 0.71 for BTC and 0.72 for ETH.
 
 ## Current conclusion
 
